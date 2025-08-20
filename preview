@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Shift List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1e1e1e; /* тёмный фон */
+      margin: 50px auto;
+      max-width: 1200px;
+      color: #f0f0f0; /* светлый текст */
+    }
+
+    h3 {
+      margin-bottom: 15px;
+      font-size: 22px;
+      color: #ffffff;
+    }
+
+    textarea {
+      width: 400px;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #444;
+      border-radius: 8px;
+      resize: vertical;
+      background-color: #2a2a2a; /* тёмное поле */
+      color: #f0f0f0;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #4CAF50; /* зелёная кнопка */
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background-color: #45a049;
+      transform: scale(1.03); /* лёгкая анимация */
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      margin: 10px 0;
+      padding: 12px 16px;
+      background-color: #2a2a2a; /* тёмные карточки */
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+      transition: background-color 0.2s;
+    }
+
+    li:hover {
+      background-color: #333;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: #777;
+      flex-grow: 1;
+    }
+
+    label {
+      margin-left: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h3>Paste list:</h3>
+  <textarea id="inputNames" rows="3" cols="40" placeholder="Введите имена через запятую или с новой строки"></textarea>
+  <br><br>
+  <button id="generateBtn">Generate list</button>
+
+  <h3>List:</h3>
+  <ul id="nameList"></ul>
+
+  <script>
+    document.getElementById("generateBtn").addEventListener("click", generateList);
+
+    function generateList() {
+      const input = document.getElementById("inputNames").value;
+      const names = input.split(/[\n,]+/).map(n => n.trim()).filter(n => n !== "");
+      const list = document.getElementById("nameList");
+      list.innerHTML = "";
+
+      names.forEach(name => {
+        list.appendChild(createListItem(name, false));
+      });
+    }
+
+    function createListItem(name, checked) {
+      const li = document.createElement("li");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = checked;
+
+      const label = document.createElement("label");
+      label.textContent = " " + name;
+
+      if (checked) label.classList.add("done");
+
+      checkbox.addEventListener("change", function() {
+        const parent = li.parentElement;
+        li.remove();
+        if (checkbox.checked) {
+          label.classList.add("done");
+          parent.appendChild(li); // переносим вниз
+        } else {
+          label.classList.remove("done");
+          parent.insertBefore(li, parent.firstChild); // переносим наверх
+        }
+      });
+
+      li.appendChild(checkbox);
+      li.appendChild(label);
+      return li;
+    }
+  </script>
+</body>
+</html>
